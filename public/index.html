@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wadia College - Admin Console</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Scrollbar & Fonts -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.25);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.45);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              DEFAULT: '#800020',
+              dark: '#5a0016',
+              light: '#a02030'
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              dark: '#aa8c2c',
+              light: '#f4e5b0'
+            },
+            navy: {
+              DEFAULT: '#1B365D',
+              dark: '#0f2340',
+              light: '#2a4a7f'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#070b14] text-white min-h-screen relative overflow-hidden">
+
+  <!-- Background Orbs -->
+  <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-1/4 -left-1/4 w-[800px] h-[800px] rounded-full bg-gradient-to-r from-maroon/20 to-gold/10 blur-[120px]"></div>
+    <div class="absolute -bottom-1/4 -right-1/4 w-[800px] h-[800px] rounded-full bg-gradient-to-r from-navy/20 to-gold/10 blur-[120px]"></div>
+  </div>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4 relative z-10 hidden">
+    <div class="absolute inset-0 z-0 bg-[linear-gradient(rgba(212,175,55,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(212,175,55,0.02)_1px,transparent_1px)] bg-[size:30px_30px] opacity-[0.4]"></div>
+    <div class="w-full max-w-md bg-[#0b1329]/70 backdrop-blur-2xl border border-white/[0.08] shadow-2xl rounded-3xl p-8 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-white/5 to-transparent rounded-bl-full pointer-events-none"></div>
+      
+      <div class="flex flex-col items-center">
+        <!-- Shield Icon -->
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-maroon to-maroon-light flex items-center justify-center mb-6 shadow-lg border border-white/10">
+          <i data-lucide="shield-check" class="w-8 h-8 text-gold"></i>
+        </div>
+
+        <h2 class="text-2xl font-black text-white tracking-tight mb-1 text-center">Vidyamandir Society</h2>
+        <p class="text-xs text-gold font-black tracking-widest uppercase mb-8 flex items-center gap-1.5 justify-center">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+          Backend Console
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        </p>
+
+        <!-- Error Panel -->
+        <div id="login-error" class="w-full mb-6 hidden">
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-red-950/40 border border-red-500/30 text-red-300 text-xs font-semibold">
+            <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 text-red-400 flex-shrink-0"></i>
+            <span id="login-error-text">Invalid Credentials.</span>
+          </div>
+        </div>
+
+        <form id="login-form" class="w-full space-y-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-white/50 tracking-wider uppercase ml-1">Email Address</label>
+            <div class="relative">
+              <i data-lucide="mail" class="absolute left-4 top-3.5 w-4 h-4 text-white/30"></i>
+              <input type="email" id="login-email" required placeholder="admin@wadia.edu" class="w-full pl-11 bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 rounded-xl h-11 focus:border-gold outline-none transition-all font-semibold text-sm">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-white/50 tracking-wider uppercase ml-1">Secret Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="absolute left-4 top-3.5 w-4 h-4 text-white/30"></i>
+              <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-11 bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 rounded-xl h-11 focus:border-gold outline-none transition-all font-semibold text-sm">
+            </div>
+          </div>
+
+          <button type="submit" id="login-btn" class="w-full bg-gold hover:bg-gold-light text-[#070b14] h-12 rounded-xl mt-6 font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 hover:scale-[1.02] cursor-pointer">
+            <span>Authenticate Console</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD VIEW ==================== -->
+  <div id="dashboard-view" class="min-h-screen flex relative z-10 hidden">
+    <!-- Sidebar -->
+    <aside class="w-80 bg-[#0b1329] border-r border-white/[0.05] flex flex-col justify-between flex-shrink-0 z-30 h-screen overflow-hidden">
+      <div class="flex flex-col flex-1 min-h-0 overflow-hidden">
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-white/[0.05] flex items-center gap-3 bg-gradient-to-r from-maroon/25 to-transparent flex-shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-maroon to-maroon-light flex items-center justify-center border border-white/10 shadow-lg">
+            <i data-lucide="shield-check" class="w-5 h-5 text-gold"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-black tracking-tight text-white uppercase leading-none">Wadia College</h2>
+            <p class="text-[9px] text-gold font-black tracking-widest uppercase mt-1 leading-none">Backend Dashboard</p>
+          </div>
+        </div>
+ 
+        <!-- Sidebar Profile -->
+        <div class="p-5 border-b border-white/[0.05] bg-white/[0.01] flex-shrink-0">
+          <div class="flex items-center gap-3">
+            <div id="user-avatar" class="w-9 h-9 rounded-full bg-gold/15 border border-gold/35 flex items-center justify-center font-bold text-gold text-xs">A</div>
+            <div class="overflow-hidden">
+              <h4 id="user-name" class="text-xs font-black truncate">Admin User</h4>
+              <span id="user-role" class="text-[10px] text-white/40 font-bold uppercase tracking-wider">ADMIN</span>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Sidebar Menu -->
+        <nav class="p-4 space-y-1 overflow-y-auto flex-1 custom-scrollbar" id="sidebar-nav">
+          <!-- Populated by JavaScript -->
+        </nav>
+      </div>
+
+      <!-- Logout Block -->
+      <div class="p-4 border-t border-white/[0.05]">
+        <button id="logout-btn" class="w-full flex justify-center items-center gap-2 border border-red-500/20 text-red-400 hover:bg-red-500/10 hover:text-red-300 font-black uppercase tracking-wider text-xs rounded-xl h-11 cursor-pointer">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 bg-[#070b14] flex flex-col h-screen overflow-hidden relative">
+      <!-- Glow decoration -->
+      <div class="absolute top-10 right-10 w-96 h-96 rounded-full bg-maroon/5 blur-[120px] pointer-events-none"></div>
+
+      <!-- Top Navbar -->
+      <header class="h-16 border-b border-white/[0.05] bg-[#0b1329]/20 backdrop-blur-md px-8 flex items-center justify-between z-20 flex-shrink-0">
+        <div>
+          <h2 id="active-title" class="text-base font-black tracking-tight uppercase">Console Overview</h2>
+          <p id="active-subtitle" class="text-[10px] text-white/40 font-bold uppercase tracking-wider mt-0.5">Control panel node integration</p>
+        </div>
+        
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase tracking-widest">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>REST API Active</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Dynamic Section Body -->
+      <section class="flex-1 p-8 overflow-y-auto relative z-10 custom-scrollbar" id="main-content">
+        <!-- Populated dynamically by JavaScript -->
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL DIALOGUE ==================== -->
+  <div id="editor-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/85 backdrop-blur-sm" onclick="closeEditorModal()"></div>
+    <div class="bg-[#0b1329] border border-white/[0.08] rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative z-10">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-white/[0.05] flex justify-between items-center bg-gradient-to-r from-maroon/25 to-transparent">
+        <h3 id="modal-title" class="text-sm font-black uppercase tracking-wider text-white">Editor Modal</h3>
+        <button onclick="closeEditorModal()" class="w-6 h-6 text-white/40 hover:text-white rounded-lg hover:bg-white/5 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="editor-form" class="p-6 space-y-4 max-h-[70vh] overflow-y-auto custom-scrollbar">
+        <div id="modal-fields" class="grid grid-cols-1 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Hidden input for file uploads -->
+        <input type="file" id="modal-file-upload" class="hidden" accept="image/*,application/pdf">
+
+        <!-- Form Actions -->
+        <div class="pt-4 border-t border-white/[0.05] flex justify-end gap-3 mt-6">
+          <button type="button" onclick="closeEditorModal()" class="border border-white/[0.08] hover:bg-white/5 text-white font-black uppercase tracking-wider text-xs rounded-xl h-11 px-5 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="bg-gold hover:bg-gold-light text-[#070b14] px-6 font-black uppercase tracking-wider text-xs rounded-xl h-11 flex items-center gap-1.5 cursor-pointer transition-transform">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Save Entry</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-navy-dark border border-gold/30 shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0">
+    <i data-lucide="info" class="w-4 h-4 text-gold"></i>
+    <span id="toast-text" class="text-xs font-semibold text-white/90">Notification logged.</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Navigation configurations
+    const menuItems = [
+      { id: 'overview', label: 'Dashboard Overview', icon: 'layout-dashboard', category: 'admin' },
+      { id: 'settings', label: 'Global Site Settings', icon: 'settings', category: 'core' },
+      { id: 'seo', label: 'SEO & Meta Tags', icon: 'sliders', category: 'core' },
+      { id: 'welcome', label: 'Welcome Alert Poster', icon: 'megaphone', category: 'core' },
+      { id: 'navigation', label: 'Dynamic Navigation Menu', icon: 'menu', category: 'core' },
+      { id: 'pillar-slides', label: 'Excellence Pillars', icon: 'award', category: 'home' },
+      { id: 'hero3d', label: 'Main 3D Hero Settings', icon: 'sliders', category: 'home' },
+      { id: 'milestones', label: 'Heritage Milestones', icon: 'calendar', category: 'home' },
+      { id: 'stats', label: 'Home Page Quick Stats', icon: 'trending-up', category: 'home' },
+      { id: 'notifications', label: 'Live Notification Ticker', icon: 'megaphone', category: 'home' },
+      { id: 'programs', label: 'Academic Programs', icon: 'graduation-cap', category: 'academic' },
+      { id: 'courses', label: 'Vocational Streams', icon: 'briefcase', category: 'academic' },
+      { id: 'faculty', label: 'Faculty Members', icon: 'users', category: 'academic' },
+      { id: 'about-hero', label: 'About Page Hero', icon: 'image', category: 'about' },
+      { id: 'about-tabs', label: 'Leader Desks', icon: 'users', category: 'about' },
+      { id: 'core-values', label: 'Core Values', icon: 'heart', category: 'about' },
+      { id: 'safety', label: 'Safety Measures', icon: 'smile', category: 'about' },
+      { id: 'security', label: 'Security Features', icon: 'user-check', category: 'about' },
+      { id: 'services', label: 'Student Support Services', icon: 'file-check', category: 'student' },
+      { id: 'faqs', label: 'FAQs Management', icon: 'message-square', category: 'student' },
+      { id: 'chatbot-qa', label: 'Chatbot Suggested Q&A', icon: 'message-circle', category: 'student' },
+      { id: 'documents', label: 'Circular Downloads', icon: 'file-text', category: 'student' },
+      { id: 'achievements', label: 'Achievements Panel', icon: 'smile', category: 'student' },
+      { id: 'activities', label: 'Student Activities', icon: 'smile', category: 'student' },
+      { id: 'facilities', label: 'Campus Facilities', icon: 'smile', category: 'student' },
+      { id: 'inquiries', label: 'Contact Inquiries Log', icon: 'message-square', category: 'submissions' },
+      { id: 'placements', label: 'Placement Cell Logs', icon: 'briefcase', category: 'submissions' },
+      { id: 'news', label: 'Timeline News & Events', icon: 'calendar', category: 'content' },
+      { id: 'testimonials', label: 'Alumnae Testimonials', icon: 'smile', category: 'content' },
+      { id: 'gallery', label: 'Campus Photo Gallery', icon: 'image', category: 'content' },
+      { id: 'users', label: 'Administrative Accounts', icon: 'users', category: 'admin' }
+    ];
+
+    let currentSection = 'overview';
+    let loadedItems = [];
+    let editItem = null;
+    let dashboardStats = {};
+    let staticFormData = {};
+
+    // Auth Headers
+    function getHeaders() {
+      return {
+        'Authorization': `Bearer ${localStorage.getItem('admin_token')}`,
+        'Content-Type': 'application/json'
+      };
+    }
+
+    // Show Toast
+    function showToast(text, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.innerText = text;
+      
+      // Update color based on status
+      if (isError) {
+        toast.className = "fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-red-950 border border-red-500/30 shadow-2xl transition-all duration-300";
+      } else {
+        toast.className = "fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#0b1329] border border-gold/30 shadow-2xl transition-all duration-300";
+      }
+
+      toast.style.transform = "translateY(0)";
+      toast.style.opacity = "1";
+
+      setTimeout(() => {
+        toast.style.transform = "translateY(80px)";
+        toast.style.opacity = "0";
+      }, 3000);
+    }
+
+    // Check Auth Status on Load
+    async function checkAuth() {
+      const token = localStorage.getItem('admin_token');
+      if (!token) {
+        showLogin();
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/auth/me', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        
+        if (data.success && data.user && data.user.role === 'admin') {
+          document.getElementById('user-name').innerText = data.user.name || 'Admin User';
+          document.getElementById('user-avatar').innerText = (data.user.name || 'A')[0].toUpperCase();
+          showDashboard();
+        } else {
+          localStorage.removeItem('admin_token');
+          showLogin();
+        }
+      } catch (e) {
+        console.error("Auth check error:", e);
+        localStorage.removeItem('admin_token');
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('dashboard-view').classList.add('hidden');
+      lucide.createIcons();
+    }
+
+    function showDashboard() {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+      renderSidebar();
+      loadSection();
+    }
+
+    // Handle Login Form Submit
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const errorPanel = document.getElementById('login-error');
+      const errorText = document.getElementById('login-error-text');
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          localStorage.setItem('admin_token', data.token);
+          errorPanel.classList.add('hidden');
+          checkAuth();
+        } else {
+          errorText.innerText = data.error || "Authentication failed.";
+          errorPanel.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorText.innerText = "Connection failed. Verify server is online.";
+        errorPanel.classList.remove('hidden');
+      }
+    });
+
+    // Handle Logout
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('admin_token');
+      showLogin();
+    });
+
+    // Render Sidebar Nav Links
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = '';
+      
+      const categories = [
+        { key: 'admin', label: 'Management' },
+        { key: 'core', label: 'Site configuration' },
+        { key: 'home', label: 'Hero components' },
+        { key: 'academic', label: 'Academic Streams' },
+        { key: 'about', label: 'About Details' },
+        { key: 'student', label: 'Student Assistance' },
+        { key: 'submissions', label: 'Form Submissions' },
+        { key: 'content', label: 'Vibrant Content' }
+      ];
+
+      categories.forEach(cat => {
+        const catItems = menuItems.filter(i => i.category === cat.key);
+        if (catItems.length === 0) return;
+
+        const label = document.createElement('span');
+        label.className = "px-3 text-[9px] font-black uppercase tracking-widest text-gold/50 block mb-1 pt-3 first:pt-0";
+        label.innerText = cat.label;
+        nav.appendChild(label);
+
+        catItems.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = `w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-black tracking-wide transition-all group cursor-pointer ${
+            currentSection === item.id 
+              ? 'bg-gradient-to-r from-maroon to-maroon/40 text-white shadow-md border border-maroon/20' 
+              : 'text-white/60 hover:text-white hover:bg-white/[0.03]'
+          }`;
+          btn.onclick = () => {
+            currentSection = item.id;
+            renderSidebar();
+            loadSection();
+          };
+
+          btn.innerHTML = `<i data-lucide="${item.icon}" class="w-4 h-4 group-hover:scale-110 transition-transform ${currentSection === item.id ? 'text-gold' : 'text-white/40 group-hover:text-white/70'}"></i><span>${item.label}</span>`;
+          nav.appendChild(btn);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    // Load active section
+    async function loadSection() {
+      const container = document.getElementById('main-content');
+      const activeTitle = document.getElementById('active-title');
+      const itemConfig = menuItems.find(i => i.id === currentSection);
+      activeTitle.innerText = itemConfig ? itemConfig.label : 'Console Panel';
+
+      container.innerHTML = `
+        <div class="h-64 flex flex-col items-center justify-center">
+          <div class="w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin mb-2"></div>
+          <p class="text-xs text-white/40 font-bold uppercase tracking-widest">Hydrating table rows...</p>
+        </div>
+      `;
+
+      if (currentSection === 'overview') {
+        await loadOverview(container);
+        return;
+      }
+
+      let url = '';
+      const headers = { 'Authorization': `Bearer ${localStorage.getItem('admin_token')}` };
+
+      switch (currentSection) {
+        case 'settings':
+        case 'seo': url = '/api/settings'; break;
+        case 'welcome': url = '/api/welcome-popup'; break;
+        case 'about-hero': url = '/api/content/about-tabs'; break;
+        case 'navigation': url = '/api/navigation/all'; break;
+        case 'testimonials': url = '/api/testimonials'; break;
+        case 'programs': url = '/api/programs'; break;
+        case 'courses': url = '/api/courses'; break;
+        case 'faculty': url = '/api/faculty'; break;
+        case 'about-tabs': url = '/api/content/about-tabs'; break;
+        case 'core-values': url = '/api/content/core-values'; break;
+        case 'safety': url = '/api/content/safety-measures'; break;
+        case 'security': url = '/api/content/security-features'; break;
+        case 'services': url = '/api/student-corner/services'; break;
+        case 'faqs': url = '/api/faqs'; break;
+        case 'chatbot-qa': url = '/api/chatbot-qa'; break;
+        case 'documents': url = '/api/documents'; break;
+        case 'achievements': url = '/api/student-life/achievements'; break;
+        case 'activities': url = '/api/student-life/activities'; break;
+        case 'facilities': url = '/api/student-life/facilities'; break;
+        case 'inquiries': url = '/api/inquiries'; break;
+        case 'placements': url = '/api/placements'; break;
+        case 'news': url = '/api/news-events'; break;
+        case 'notifications': url = '/api/notifications/all'; break;
+        case 'gallery': url = '/api/gallery'; break;
+        case 'hero-slides': url = '/api/hero-slides'; break;
+        case 'pillar-slides': url = '/api/pillar-slides'; break;
+        case 'hero3d': url = '/api/hero3d'; break;
+        case 'milestones': url = '/api/milestones'; break;
+        case 'stats': url = '/api/quick-stats'; break;
+        case 'users': url = '/api/users'; break;
+      }
+
+      try {
+        const res = await fetch(url, { headers });
+        const data = await res.json();
+        
+        if (res.status === 401) {
+          showToast("Session expired. Please log in again.", true);
+          localStorage.removeItem('admin_token');
+          showLogin();
+          return;
+        }
+
+        if (data.success) {
+          if (currentSection === 'settings' || currentSection === 'seo' || currentSection === 'welcome' || currentSection === 'hero3d' || currentSection === 'about-hero') {
+            if (currentSection === 'about-hero') {
+              const item = data.items.find(i => i.key === 'about-hero') || {
+                id: 'about-hero', key: 'about-hero', title: 'About Our Institution', icon: '', content: '', highlights: 'Institutional Philosophy'
+              };
+              staticFormData = {
+                title: item.title,
+                category: item.highlights,
+                heroImage: item.icon,
+                description: item.content
+              };
+            } else if (currentSection === 'settings' || currentSection === 'seo') {
+              staticFormData = data.settings;
+            } else if (currentSection === 'welcome') {
+              staticFormData = data.popup;
+            } else if (currentSection === 'hero3d') {
+              staticFormData = data.settings;
+            }
+            renderStaticForm(container);
+          } else {
+            const keys = ['items', 'testimonials', 'programs', 'courses', 'services', 'faqs', 'documents', 'achievements', 'activities', 'facilities', 'inquiries', 'registrations', 'news', 'notifications', 'slides', 'stats', 'users'];
+            const dataKey = keys.find(k => data[k] !== undefined);
+            loadedItems = dataKey ? data[dataKey] : [];
+            renderTable(container);
+          }
+        } else {
+          showToast(data.error || "Failed to load details.", true);
+        }
+      } catch (e) {
+        console.error(e);
+        showToast("Connection failed.", true);
+      }
+    }
+
+    // Render Static Forms (Settings/Popup)
+    function renderStaticForm(container) {
+      let fieldsHtml = '';
+      Object.keys(staticFormData).filter(k => k !== 'id' && k !== 'updatedAt').filter(key => {
+        if (currentSection === 'seo') {
+          return key === 'seoTitle' || key === 'seoDescription' || key === 'seoKeywords';
+        } else if (currentSection === 'settings') {
+          return key !== 'seoTitle' && key !== 'seoDescription' && key !== 'seoKeywords';
+        }
+        return true;
+      }).forEach(key => {
+        const val = staticFormData[key];
+        const isBool = typeof val === 'boolean';
+        const isLong = key === 'address' || key === 'seoDescription' || key === 'description' || key === 'subtitle' && currentSection === 'welcome';
+        
+        let labelText = key.replace(/([A-Z])/g, ' $1').trim().toUpperCase();
+        if (labelText === 'IMAGEURL' || labelText === 'MAGEURL') {
+          labelText = 'IMAGE URL';
+        } else if (labelText === 'LOGOURL') {
+          labelText = 'LOGO URL';
+        }
+        
+        const isUploadable = key.toLowerCase().includes('url') || key.toLowerCase().includes('image') || key.toLowerCase().includes('logo');
+        
+        fieldsHtml += `
+          <div class="space-y-1.5 ${isLong ? 'md:col-span-2' : ''}">
+            <label class="text-[10px] font-black text-white/50 tracking-wider uppercase ml-1">${labelText}</label>
+            ${isBool ? `
+              <div class="flex items-center gap-3 py-2 pl-1">
+                <input type="checkbox" id="static-${key}" ${val ? 'checked' : ''} class="w-4 h-4 accent-gold bg-white/10 rounded border-white/20">
+                <span class="text-xs font-bold text-white/60">${val ? 'Active' : 'Disabled'}</span>
+              </div>
+            ` : isLong ? `
+              <textarea id="static-${key}" class="w-full bg-white/[0.02] border border-white/[0.08] text-white rounded-xl focus:border-gold outline-none p-3 font-semibold text-xs min-h-24">${val || ''}</textarea>
+            ` : `
+              <div class="relative">
+                <input type="text" id="static-${key}" value="${val || ''}" class="w-full bg-white/[0.02] border border-white/[0.08] text-white rounded-xl focus:border-gold outline-none h-10 px-4 font-semibold text-xs pr-10">
+                ${isUploadable ? `
+                  <button type="button" onclick="triggerStaticUpload('${key}')" class="absolute right-3 top-2.5 w-5 h-5 text-white/40 hover:text-gold transition-colors cursor-pointer">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                  </button>
+                ` : ''}
+              </div>
+            `}
+          </div>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="bg-[#0b1329]/10 border border-white/[0.05] rounded-3xl p-8 shadow-lg">
+          <form id="static-config-form" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${fieldsHtml}
+            </div>
+            <input type="file" id="static-file-upload" class="hidden" accept="image/*,application/pdf">
+            <button type="submit" class="bg-gold hover:bg-gold-light text-[#070b14] px-6 font-black uppercase tracking-wider text-xs rounded-xl h-11 flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] transition-transform">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Save Configuration</span>
+            </button>
+          </form>
+        </div>
+      `;
+
+      // Upload triggers
+      let uploadTargetField = '';
+      window.triggerStaticUpload = (fieldName) => {
+        uploadTargetField = fieldName;
+        document.getElementById('static-file-upload').click();
+      };
+
+      document.getElementById('static-file-upload').onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+          const res = await fetch('/api/upload', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('admin_token')}` },
+            body: formData
+          });
+          const uploadRes = await res.json();
+          if (res.ok && uploadRes.success) {
+            document.getElementById(`static-${uploadTargetField}`).value = uploadRes.fileUrl;
+            showToast("Static asset uploaded successfully.");
+          } else {
+            showToast(uploadRes.error || "File upload failed.", true);
+          }
+        } catch (err) {
+          showToast("Upload connection failed.", true);
+        }
+      };
+
+      // Form submit handler
+      document.getElementById('static-config-form').onsubmit = async (e) => {
+        e.preventDefault();
+
+        if (currentSection === 'about-hero') {
+          const title = document.getElementById('static-title').value;
+          const highlights = document.getElementById('static-category').value;
+          const icon = document.getElementById('static-heroImage').value;
+          const content = document.getElementById('static-description').value;
+
+          const savePayload = { key: 'about-hero', title, highlights, icon, content, order: 0 };
+          const url = '/api/content/about-tabs/about-hero';
+          try {
+            const res = await fetch(url, {
+              method: 'PUT',
+              headers: getHeaders(),
+              body: JSON.stringify(savePayload)
+            });
+            const updateRes = await res.json();
+            if (updateRes.success) {
+              showToast("About Hero configuration successfully saved.");
+              loadSection();
+            } else {
+              showToast(updateRes.error || "Failed to update configuration.", true);
+            }
+          } catch (err) {
+            showToast("Network save failed.", true);
+          }
+          return;
+        }
+
+        const payload = {};
+        Object.keys(staticFormData).filter(k => k !== 'id' && k !== 'updatedAt').forEach(key => {
+          const el = document.getElementById(`static-${key}`);
+          if (el) {
+            if (el.type === 'checkbox') {
+              payload[key] = el.checked;
+            } else {
+              payload[key] = el.value;
+            }
+          }
+        });
+
+        let url = '';
+        if (currentSection === 'settings' || currentSection === 'seo') {
+          url = '/api/settings';
+        } else if (currentSection === 'welcome') {
+          url = '/api/welcome-popup';
+        } else if (currentSection === 'hero3d') {
+          url = '/api/hero3d';
+        }
+        try {
+          const res = await fetch(url, {
+            method: 'PUT',
+            headers: getHeaders(),
+            body: JSON.stringify(payload)
+          });
+          const updateRes = await res.json();
+          if (updateRes.success) {
+            showToast("System configuration successfully saved.");
+            loadSection();
+          } else {
+            showToast(updateRes.error || "Failed to update configuration.", true);
+          }
+        } catch (err) {
+          showToast("Network save failed.", true);
+        }
+      };
+
+      lucide.createIcons();
+    }
+
+    // Render Table lists
+    function renderTable(container) {
+      const headers = getTableHeaders(currentSection);
+      let headersHtml = '';
+      headers.forEach(h => {
+        headersHtml += `<th class="text-[10px] font-black text-white/50 tracking-widest uppercase py-4 pl-6 text-left">${h}</th>`;
+      });
+      headersHtml += `<th class="text-[10px] font-black text-white/50 tracking-widest uppercase py-4 pl-6 text-right pr-8">Actions</th>`;
+
+      let rowsHtml = '';
+      if (loadedItems.length === 0) {
+        rowsHtml = `
+          <tr>
+            <td colspan="${headers.length + 1}" class="text-center py-12 text-xs text-white/30 font-bold uppercase tracking-widest">
+              No entries recorded in database.
+            </td>
+          </tr>
+        `;
+      } else {
+        loadedItems.forEach((item, index) => {
+          rowsHtml += `<tr class="hover:bg-white/[0.01] border-b border-white/[0.03]">`;
+          const cells = getRowData(currentSection, item);
+          cells.forEach(c => {
+            rowsHtml += `<td class="text-xs font-semibold py-4 pl-6 max-w-xs truncate text-white/80">${c}</td>`;
+          });
+          
+          rowsHtml += `
+            <td class="text-right py-4 pr-8 space-x-2">
+              ${['inquiries', 'placements'].includes(currentSection) ? '' : `
+                <button onclick="openEditorModal(${index})" class="w-8 h-8 rounded-lg hover:bg-white/5 hover:text-gold text-white/40 inline-flex items-center justify-center cursor-pointer">
+                  <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                </button>
+              `}
+              <button onclick="deleteRecord('${item.id || item.email}')" class="w-8 h-8 rounded-lg hover:bg-red-500/10 hover:text-red-400 text-white/40 inline-flex items-center justify-center cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>`;
+        });
+      }
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <div class="text-xs text-white/40 font-bold uppercase tracking-wider">${loadedItems.length} records found</div>
+            ${['inquiries', 'placements'].includes(currentSection) ? '' : `
+              <button onclick="openEditorModal()" class="bg-gold hover:bg-gold-light text-[#070b14] px-4 font-black uppercase tracking-wider text-xs rounded-xl h-10 flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] transition-transform">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add New Entry</span>
+              </button>
+            `}
+          </div>
+          
+          <div class="bg-[#0b1329]/10 border border-white/[0.05] rounded-3xl overflow-hidden shadow-lg overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-white/[0.02] border-b border-white/[0.05]">
+                <tr>${headersHtml}</tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    // Modal Editor Open
+    window.openEditorModal = (index = null) => {
+      const isEdit = index !== null;
+      editItem = isEdit ? loadedItems[index] : null;
+      
+      const modal = document.getElementById('editor-modal');
+      const title = document.getElementById('modal-title');
+      title.innerText = isEdit ? 'Edit Entry Details' : 'Create New Entry';
+
+      const fieldsContainer = document.getElementById('modal-fields');
+      fieldsContainer.innerHTML = '';
+
+      const fields = getFormFields(currentSection, isEdit);
+      fields.forEach(f => {
+        const value = isEdit ? editItem[f.name] : (f.default !== undefined ? f.default : '');
+        let elHtml = '';
+
+        if (f.type === 'switch') {
+          elHtml = `
+            <div class="flex items-center gap-3 py-1">
+              <input type="checkbox" id="modal-field-${f.name}" ${value ? 'checked' : ''} class="w-4 h-4 accent-gold bg-white/10 rounded border-white/20">
+              <span class="text-xs font-bold text-white/60">Active/True</span>
+            </div>
+          `;
+        } else if (f.type === 'textarea') {
+          elHtml = `
+            <textarea id="modal-field-${f.name}" ${f.required ? 'required' : ''} class="w-full bg-white/[0.02] border border-white/[0.08] text-white rounded-xl focus:border-gold outline-none p-3 font-semibold text-xs min-h-24">${value || ''}</textarea>
+          `;
+        } else if (f.type === 'select') {
+          elHtml = `
+            <select id="modal-field-${f.name}" class="w-full bg-[#0b1329] border border-white/[0.08] text-white rounded-xl focus:border-gold outline-none h-10 px-4 text-xs font-semibold">
+              ${f.options.map(o => `<option value="${o.value}" ${value === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}
+            </select>
+          `;
+        } else {
+          elHtml = `
+            <div class="relative">
+              <input type="${f.type}" id="modal-field-${f.name}" ${f.required ? 'required' : ''} value="${value !== undefined ? value : ''}" class="w-full bg-white/[0.02] border border-white/[0.08] text-white rounded-xl focus:border-gold outline-none h-10 px-4 font-semibold text-xs pr-10">
+              ${f.uploadable ? `
+                <button type="button" onclick="triggerModalUpload('${f.name}')" class="absolute right-3 top-2.5 w-5 h-5 text-white/40 hover:text-white">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        fieldsContainer.innerHTML += `
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-black text-white/50 tracking-wider uppercase ml-1">${f.label}</label>
+            ${elHtml}
+          </div>
+        `;
+      });
+
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+
+      // Form Upload link
+      let uploadTargetField = '';
+      window.triggerModalUpload = (fieldName) => {
+        uploadTargetField = fieldName;
+        document.getElementById('modal-file-upload').click();
+      };
+
+      document.getElementById('modal-file-upload').onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+          const res = await fetch('/api/upload', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('admin_token')}` },
+            body: formData
+          });
+          const uploadRes = await res.json();
+          if (res.ok && uploadRes.success) {
+            document.getElementById(`modal-field-${uploadTargetField}`).value = uploadRes.fileUrl;
+            showToast("Asset uploaded successfully.");
+          } else {
+            showToast(uploadRes.error || "File upload failed.", true);
+          }
+        } catch (err) {
+          showToast("Upload connection failed.", true);
+        }
+      };
+    };
+
+    window.closeEditorModal = () => {
+      document.getElementById('editor-modal').classList.add('hidden');
+    };
+
+    // Editor Form Submit CRUD
+    document.getElementById('editor-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const isEdit = !!editItem;
+      const fields = getFormFields(currentSection, isEdit);
+      const payload = {};
+
+      fields.forEach(f => {
+        const el = document.getElementById(`modal-field-${f.name}`);
+        if (f.type === 'switch') {
+          payload[f.name] = el.checked;
+        } else if (f.type === 'number') {
+          payload[f.name] = parseInt(el.value) || 0;
+        } else {
+          payload[f.name] = el.value;
+        }
+      });
+
+      let url = '';
+      switch (currentSection) {
+        case 'navigation': url = isEdit ? `/api/navigation/${editItem.id}` : '/api/navigation'; break;
+        case 'testimonials': url = isEdit ? `/api/testimonials/${editItem.id}` : '/api/testimonials'; break;
+        case 'programs': url = isEdit ? `/api/programs/${editItem.id}` : '/api/programs'; break;
+        case 'courses': url = isEdit ? `/api/courses/${editItem.id}` : '/api/courses'; break;
+        case 'faculty': url = isEdit ? `/api/faculty/${editItem.id}` : '/api/faculty'; break;
+        case 'about-tabs': url = isEdit ? `/api/content/about-tabs/${editItem.id}` : '/api/content/about-tabs'; break;
+        case 'core-values': url = isEdit ? `/api/content/core-values/${editItem.id}` : '/api/content/core-values'; break;
+        case 'safety': url = isEdit ? `/api/content/safety-measures/${editItem.id}` : '/api/content/safety-measures'; break;
+        case 'security': url = isEdit ? `/api/content/security-features/${editItem.id}` : '/api/content/security-features'; break;
+        case 'services': url = isEdit ? `/api/student-corner/services/${editItem.id}` : '/api/student-corner/services'; break;
+        case 'faqs': url = isEdit ? `/api/faqs/${editItem.id}` : '/api/faqs'; break;
+        case 'chatbot-qa': url = isEdit ? `/api/chatbot-qa/${editItem.id}` : '/api/chatbot-qa'; break;
+        case 'documents': url = isEdit ? `/api/documents/${editItem.id}` : '/api/documents'; break;
+        case 'achievements': url = isEdit ? `/api/student-life/achievements/${editItem.id}` : '/api/student-life/achievements'; break;
+        case 'activities': url = isEdit ? `/api/student-life/activities/${editItem.id}` : '/api/student-life/activities'; break;
+        case 'facilities': url = isEdit ? `/api/student-life/facilities/${editItem.id}` : '/api/student-life/facilities'; break;
+        case 'news': url = isEdit ? `/api/news-events/${editItem.id}` : '/api/news-events'; break;
+        case 'notifications': url = isEdit ? `/api/notifications/${editItem.id}` : '/api/notifications'; break;
+        case 'gallery': url = isEdit ? `/api/gallery/${editItem.id}` : '/api/gallery'; break;
+        case 'hero-slides': url = isEdit ? `/api/hero-slides/${editItem.id}` : '/api/hero-slides'; break;
+        case 'hero3d': url = isEdit ? `/api/hero3d/${editItem.id}` : '/api/hero3d'; break;
+        case 'milestones': url = isEdit ? `/api/milestones/${editItem.id}` : '/api/milestones'; break;
+        case 'pillar-slides': url = isEdit ? `/api/pillar-slides/${editItem.id}` : '/api/pillar-slides'; break;
+        case 'stats': url = isEdit ? `/api/quick-stats/${editItem.id}` : '/api/quick-stats'; break;
+        case 'users': url = isEdit ? `/api/users/${editItem.id}` : '/api/auth/register'; break;
+      }
+
+      try {
+        const method = isEdit ? 'PUT' : 'POST';
+        const res = await fetch(url, {
+          method,
+          headers: getHeaders(),
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(isEdit ? "Record successfully updated." : "Record successfully created.");
+          closeEditorModal();
+          loadSection();
+        } else {
+          showToast(data.error || "Failed to save record.", true);
+        }
+      } catch (err) {
+        showToast("Save request failed.", true);
+      }
+    };
+
+    // Delete CRUD Record
+    window.deleteRecord = async (id) => {
+      if (!confirm("Are you sure you want to permanently delete this record?")) return;
+
+      let url = '';
+      switch (currentSection) {
+        case 'navigation': url = `/api/navigation/${id}`; break;
+        case 'testimonials': url = `/api/testimonials/${id}`; break;
+        case 'programs': url = `/api/programs/${id}`; break;
+        case 'courses': url = `/api/courses/${id}`; break;
+        case 'faculty': url = `/api/faculty/${id}`; break;
+        case 'about-tabs': url = `/api/content/about-tabs/${id}`; break;
+        case 'core-values': url = `/api/content/core-values/${id}`; break;
+        case 'safety': url = `/api/content/safety-measures/${id}`; break;
+        case 'security': url = `/api/content/security-features/${id}`; break;
+        case 'services': url = `/api/student-corner/services/${id}`; break;
+        case 'faqs': url = `/api/faqs/${id}`; break;
+        case 'chatbot-qa': url = `/api/chatbot-qa/${id}`; break;
+        case 'documents': url = `/api/documents/${id}`; break;
+        case 'achievements': url = `/api/student-life/achievements/${id}`; break;
+        case 'activities': url = `/api/student-life/activities/${id}`; break;
+        case 'facilities': url = `/api/student-life/facilities/${id}`; break;
+        case 'inquiries': url = `/api/inquiries/${id}`; break;
+        case 'placements': url = `/api/placements/${id}`; break;
+        case 'news': url = `/api/news-events/${id}`; break;
+        case 'notifications': url = `/api/notifications/${id}`; break;
+        case 'gallery': url = `/api/gallery/${id}`; break;
+        case 'hero-slides': url = `/api/hero-slides/${id}`; break;
+        case 'hero3d': url = `/api/hero3d/${id}`; break;
+        case 'milestones': url = `/api/milestones/${id}`; break;
+        case 'stats': url = `/api/quick-stats/${id}`; break;
+        case 'users': url = `/api/users/${id}`; break;
+      }
+
+      try {
+        const res = await fetch(url, {
+          method: 'DELETE',
+          headers: getHeaders()
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast("Record successfully deleted.");
+          loadSection();
+        } else {
+          showToast(data.error || "Failed to delete record.", true);
+        }
+      } catch (e) {
+        showToast("Delete connection failed.", true);
+      }
+    };
+
+    // Load Overview Summary
+    async function loadOverview(container) {
+      try {
+        const token = localStorage.getItem('admin_token');
+        const headers = { 'Authorization': `Bearer ${token}` };
+        
+        const [inqRes, placeRes, testRes] = await Promise.all([
+          fetch('/api/inquiries', { headers }).then(r => r.json()),
+          fetch('/api/placements', { headers }).then(r => r.json()),
+          fetch('/api/testimonials').then(r => r.json())
+        ]);
+
+        const inqCount = inqRes.success ? inqRes.inquiries.length : 0;
+        const placeCount = placeRes.success ? placeRes.registrations.length : 0;
+        const testCount = testRes.success ? testRes.testimonials.length : 0;
+
+        container.innerHTML = `
+          <div class="space-y-8">
+            <!-- Summary stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${[
+                { label: 'Contact Inquiries', val: inqCount, id: 'inquiries', color: 'from-maroon to-maroon-light', icon: 'message-square' },
+                { label: 'Placements Registry', val: placeCount, id: 'placements', color: 'from-navy to-navy-light', icon: 'briefcase' },
+                { label: 'Alumnae Testimonials', val: testCount, id: 'testimonials', color: 'from-gold to-gold-dark', icon: 'smile' }
+              ].map(card => `
+                <div onclick="switchSection('${card.id}')" class="bg-[#0b1329]/40 border border-white/[0.05] hover:border-gold/35 transition-all shadow-md group cursor-pointer overflow-hidden rounded-2xl relative">
+                  <div class="absolute top-0 left-0 bottom-0 w-1 bg-gradient-to-b ${card.color}"></div>
+                  <div class="p-6 flex justify-between items-center">
+                    <div>
+                      <span class="text-[10px] text-white/40 font-black uppercase tracking-widest block mb-1">${card.label}</span>
+                      <h3 class="text-3xl font-black text-white">${card.val}</h3>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center group-hover:border-gold/25 transition-colors">
+                      <i data-lucide="${card.icon}" class="w-5 h-5 text-gold"></i>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Health panels -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div class="bg-[#0b1329]/20 backdrop-blur-md border border-white/[0.05] rounded-3xl p-8 relative overflow-hidden">
+                <div class="flex items-center gap-3.5 mb-6">
+                  <div class="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center border border-gold/20">
+                    <i data-lucide="info" class="w-5 h-5 text-gold"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-black text-white text-base">Backend Configuration</h4>
+                    <p class="text-[10px] text-white/40 font-bold uppercase tracking-wider">Engine status metrics</p>
+                  </div>
+                </div>
+                <div class="space-y-3.5 text-xs text-white/70">
+                  <div class="flex justify-between items-center p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+                    <span class="font-bold text-white/50">Primary Database</span>
+                    <span class="font-black text-white">Supabase PostgreSQL</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+                    <span class="font-bold text-white/50">API gateway engine</span>
+                    <span class="font-black text-white">Express Server / Node</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+                    <span class="font-bold text-white/50">Status code endpoint</span>
+                    <span class="font-black text-emerald-400">200 OK</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-[#0b1329]/20 backdrop-blur-md border border-white/[0.05] rounded-3xl p-8 relative overflow-hidden">
+                <div class="flex items-center gap-3.5 mb-6">
+                  <div class="w-10 h-10 rounded-xl bg-maroon/10 flex items-center justify-center border border-maroon/20">
+                    <i data-lucide="sliders" class="w-5 h-5 text-maroon-light"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-black text-white text-base">Configuration shortcuts</h4>
+                    <p class="text-[10px] text-white/40 font-bold uppercase tracking-wider">Quick panel switch redirects</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  ${[
+                    { label: 'Update alert popup', id: 'welcome' },
+                    { label: 'Change contact info', id: 'settings' },
+                    { label: 'Edit menu list', id: 'navigation' },
+                    { label: 'Manage core pillars', id: 'pillar-slides' }
+                  ].map(act => `
+                    <button onclick="switchSection('${act.id}')" class="bg-white/[0.02] border border-white/[0.05] hover:border-gold/35 text-white/80 hover:text-white justify-start px-4 h-11 text-xs font-bold rounded-xl transition-all hover:-translate-y-0.5 cursor-pointer">
+                      ${act.label}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    window.switchSection = (id) => {
+      currentSection = id;
+      renderSidebar();
+      loadSection();
+    };
+
+    // Helper functions for dynamic formats
+    function getTableHeaders(sec) {
+      switch (sec) {
+        case 'navigation': return ['ID / Key', 'Title text', 'Hyperlink (href)', 'Order #', 'Parent ID'];
+        case 'testimonials': return ['Avatar', 'Alumnae Name', 'Academic Title', 'Job Organisation', 'Quote Message'];
+        case 'programs': return ['ID', 'Degree Name', 'Stream Faculty', 'College Unit', 'Duration', 'Level', 'Order'];
+        case 'courses': return ['Icon', 'Stream Title', 'Description', 'Badge Tag', 'Order'];
+        case 'faculty': return ['Photo', 'Name', 'Program ID', 'Designation', 'Type', 'Teaching Area', 'Experience', 'Education', 'Order'];
+        case 'about-tabs': return ['Key', 'Title Name', 'Highlights', 'Order'];
+        case 'core-values': return ['Icon', 'Title', 'Description', 'Order'];
+        case 'safety': return ['Icon', 'Safety Metric', 'Badge Highlight', 'Order'];
+        case 'security': return ['Icon', 'Feature Name', 'Description', 'Stat Value', 'Stat Label', 'Order'];
+        case 'services': return ['Icon', 'Portal Service', 'Description', 'Key Tags', 'Order'];
+        case 'faqs': return ['Question', 'Answer text', 'Order'];
+        case 'chatbot-qa': return ['Question', 'Answer text', 'Order'];
+        case 'documents': return ['ID / Category', 'Circular Title', 'Doc Type', 'File Size', 'Order'];
+        case 'achievements': return ['Title Description', 'Year', 'Category', 'Order'];
+        case 'activities': return ['Icon', 'Committee Group', 'Description', 'Stat Counts', 'Order'];
+        case 'facilities': return ['Icon', 'Facility Name', 'Description', 'Order'];
+        case 'inquiries': return ['Ticket Ref', 'Sender Name', 'Email address', 'Phone', 'Subject', 'Message'];
+        case 'placements': return ['Student Name', 'Target Company', 'Phone / Contact', 'Academic CGPA'];
+        case 'news': return ['Type', 'Event Title', 'Schedule Date', 'Description', 'Order'];
+        case 'notifications': return ['Ticker Text', 'Color Class', 'Badge Type', 'Status', 'Order'];
+        case 'gallery': return ['Photo', 'Image Title', 'Category', 'Description', 'Order'];
+        case 'hero-slides': return ['Photo', 'Slide Moto', 'Headline 1', 'Headline 2', 'Order'];
+        case 'hero3d': return ['Photo', 'Slide Moto', 'Headline 1', 'Headline 2', 'Order'];
+        case 'milestones': return ['Photo', 'Year', 'Period Tag', 'Milestone Title', 'Accent Hex', 'Stat Value', 'Stat Label', 'Order'];
+        case 'pillar-slides': return ['Photo', 'Pillar Title', 'Tagline', 'Accent Hex', 'Stat Value', 'Stat Label', 'Order'];
+        case 'stats': return ['Icon', 'Stats Value', 'Display suffix', 'Label', 'Order'];
+        case 'users': return ['Email address', 'Name', 'Role Privilege'];
+        default: return [];
+      }
+    }
+
+    function getRowData(sec, item) {
+      switch (sec) {
+        case 'navigation': return [item.id, item.title, item.href, item.order, item.parentId || 'Main Link'];
+        case 'testimonials': return [item.avatar, item.name, item.role, item.company, item.quote];
+        case 'programs': return [item.id, item.name, item.faculty, item.college, item.duration, item.level, item.order];
+        case 'courses': return [item.icon, item.title, item.description, item.features, item.order];
+        case 'faculty': return ['<img src="' + item.avatar + '" class="w-10 h-10 rounded-lg object-cover">', item.name, item.programId, item.designation, (item.type || 'regular').toUpperCase(), item.teaching, item.experience, item.education, item.order];
+        case 'about-tabs': return [item.key, item.title, item.highlights, item.order];
+        case 'core-values': return [item.icon, item.title, item.description, item.order];
+        case 'safety': return [item.icon, item.text, item.highlight, item.order];
+        case 'security': return [item.icon, item.title, item.description, item.stat, item.statLabel, item.order];
+        case 'services': return [item.icon, item.title, item.description, item.features, item.order];
+        case 'faqs': return [item.question, item.answer, item.order];
+        case 'chatbot-qa': return [item.question, item.answer, item.order];
+        case 'documents': return [item.id, item.title, item.type, item.size, item.order];
+        case 'achievements': return [item.title, item.year, item.category, item.order];
+        case 'activities': return [item.icon, item.title, item.description, item.stats, item.order];
+        case 'facilities': return [item.icon, item.title, item.description, item.order];
+        case 'inquiries': return [item.ticketId, item.name, item.email, item.phone || 'none', item.subject, item.message];
+        case 'placements': return [item.studentId, item.company, item.phone, item.gpa];
+        case 'news': return [item.type.toUpperCase(), item.title, item.date, item.description, item.order];
+        case 'notifications': return [item.text, item.color, item.type, item.isActive ? 'ACTIVE' : 'INACTIVE', item.order];
+        case 'gallery': return [`<img src="${item.imageUrl}" class="w-10 h-10 rounded-lg object-cover">`, item.title, item.category, item.description || 'none', item.order];
+        case 'hero-slides': return [`<img src="${item.imageUrl}" class="w-10 h-10 rounded-lg object-cover">`, item.motto, item.title1, item.title2, item.order];
+        case 'hero3d': return [`<img src="${item.imageUrl}" class="w-10 h-10 rounded-lg object-cover">`, item.motto, item.title1, item.title2, item.order];
+        case 'milestones': return [`<img src="${item.image}" class="w-10 h-10 rounded-lg object-cover">`, item.year, item.period, item.title, item.color, item.stats, item.statsLabel, item.order];
+        case 'pillar-slides': return [`<img src="${item.image}" class="w-10 h-10 rounded-lg object-cover">`, item.title, item.tagline, item.accent, item.stat, item.statLabel, item.order];
+        case 'stats': return [item.icon, item.value, item.suffix, item.label, item.order];
+        case 'users': return [item.email, item.name || 'none', item.role.toUpperCase()];
+        default: return [];
+      }
+    }
+
+    function getFormFields(sec, isEdit) {
+      switch (sec) {
+        case 'navigation': return [
+          { label: 'Menu Key ID (e.g. contact)', name: 'id', type: 'text', required: true },
+          { label: 'Display Menu Title', name: 'title', type: 'text', required: true },
+          { label: 'Hyperlink href (e.g. /contact)', name: 'href', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 },
+          { label: 'Parent Menu ID (Leave blank for main links)', name: 'parentId', type: 'text', required: false }
+        ];
+        case 'testimonials': return [
+          { label: 'Name of Alumnae', name: 'name', type: 'text', required: true },
+          { label: 'Avatar emoji / icon (e.g. 👩‍💼)', name: 'avatar', type: 'text', required: true, default: '👩‍💼' },
+          { label: 'Academic Title / Year (e.g. B.Com Graduate 2020)', name: 'role', type: 'text', required: true },
+          { label: 'Current Job / Designation (e.g. Analyst at EY)', name: 'company', type: 'text', required: true },
+          { label: 'Quote Testimony', name: 'quote', type: 'textarea', required: true }
+        ];
+        case 'programs': return [
+          { label: 'Program ID / Slug (e.g. bcom)', name: 'id', type: 'text', required: true },
+          { label: 'Course Name', name: 'name', type: 'text', required: true },
+          { label: 'Stream Faculty', name: 'faculty', type: 'text', required: true },
+          { label: 'College Unit (e.g. N.K. Jhota College)', name: 'college', type: 'text', required: true },
+          { label: 'Duration (e.g. 3 Years)', name: 'duration', type: 'text', required: true },
+          { label: 'Level (Undergraduate/Postgraduate)', name: 'level', type: 'text', required: true },
+          { label: 'Display theme color (e.g. from-[#800020] to-[#A02030])', name: 'color', type: 'text', required: false, default: 'from-[#800020] to-[#A02030]' },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'courses': return [
+          { label: 'Course ID Key', name: 'id', type: 'text', required: true },
+          { label: 'Vocational Stream Title', name: 'title', type: 'text', required: true },
+          { label: 'Details / Description', name: 'description', type: 'textarea', required: true },
+          { label: 'Emoji Icon (e.g. 👗)', name: 'icon', type: 'text', required: true },
+          { label: 'Category / Tag (e.g. Creative Arts)', name: 'features', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'faculty': return [
+          { label: 'Faculty Member ID', name: 'id', type: 'text', required: true },
+          { label: 'Program ID (e.g. ba, bcom)', name: 'programId', type: 'select', required: true, options: [
+            { label: 'Bachelor of Commerce (B.Com)', value: 'bcom' },
+            { label: 'Master of Commerce (M.Com)', value: 'mcom' },
+            { label: 'B.Com with Computer Applications', value: 'bcom-ca' },
+            { label: 'Bachelor of Arts (B.A)', value: 'ba' },
+            { label: 'Master of Arts (M.A) - English', value: 'ma-english' }
+          ]},
+          { label: 'Full Name', name: 'name', type: 'text', required: true },
+          { label: 'Designation', name: 'designation', type: 'text', required: true },
+          { label: 'Faculty Category Type', name: 'type', type: 'select', required: true, options: [
+            { label: 'Regular Faculty', value: 'regular' },
+            { label: 'Ad-hoc Faculty', value: 'adhoc' },
+            { label: 'Visiting Faculty', value: 'visiting' }
+          ], default: 'regular' },
+          { label: 'Teaching Specialization', name: 'teaching', type: 'text', required: true },
+          { label: 'Experience (e.g. 20 Years of Mentorship)', name: 'experience', type: 'text', required: true },
+          { label: 'Education / Credentials', name: 'education', type: 'text', required: true },
+          { label: 'Photo Avatar URL', name: 'avatar', type: 'text', required: true, uploadable: true },
+          { label: 'Professional Biography / Description', name: 'bio', type: 'textarea', required: false },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'about-tabs': return [
+          { label: 'Desk key ID (e.g. chairman)', name: 'id', type: 'text', required: true },
+          { label: 'Desk key role (e.g. chairman)', name: 'key', type: 'text', required: true },
+          { label: 'Leader Full Name', name: 'title', type: 'text', required: true },
+          { label: 'Avatar Icon / Photo URL', name: 'icon', type: 'text', required: true, uploadable: true },
+          { label: 'Quote / Desk message content (must be valid JSON matching deskData schema or pure text)', name: 'content', type: 'textarea', required: true },
+          { label: 'Short Highlights Description', name: 'highlights', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'core-values': return [
+          { label: 'Value ID', name: 'id', type: 'text', required: true },
+          { label: 'Value Title', name: 'title', type: 'text', required: true },
+          { label: 'Details / Description', name: 'description', type: 'textarea', required: true },
+          { label: 'Lucide Icon Name (e.g. Award, Heart)', name: 'icon', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'safety': return [
+          { label: 'Safety ID', name: 'id', type: 'text', required: true },
+          { label: 'Safety Metric Policy Text', name: 'text', type: 'text', required: true },
+          { label: 'Lucide Icon Name (e.g. Eye, Phone)', name: 'icon', type: 'text', required: true },
+          { label: 'Badge Highlight (e.g. 24/7 Support)', name: 'highlight', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'security': return [
+          { label: 'Security ID', name: 'id', type: 'text', required: true },
+          { label: 'Feature Name', name: 'title', type: 'text', required: true },
+          { label: 'Description Details', name: 'description', type: 'textarea', required: true },
+          { label: 'Lucide Icon Name (e.g. Video, Fingerprint)', name: 'icon', type: 'text', required: true },
+          { label: 'Badge Highlight (e.g. ID Verification)', name: 'highlight', type: 'text', required: true },
+          { label: 'Statistic Value (e.g. 150+)', name: 'stat', type: 'text', required: true },
+          { label: 'Statistic Label (e.g. Cameras Active)', name: 'statLabel', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'services': return [
+          { label: 'Service ID slug (e.g. placement)', name: 'id', type: 'text', required: true },
+          { label: 'Portal Service Title', name: 'title', type: 'text', required: true },
+          { label: 'Service Description Details', name: 'description', type: 'textarea', required: true },
+          { label: 'Lucide Icon Name (e.g. CreditCard, Briefcase)', name: 'icon', type: 'text', required: true },
+          { label: 'Color Theme (e.g. from-[#800020] to-[#A02030])', name: 'color', type: 'text', required: true },
+          { label: 'Key Features / Tags (comma separated list)', name: 'features', type: 'text', required: true },
+          { label: 'JSON Configuration Details (schemes, deadlines, contact, stats, etc.)', name: 'details', type: 'textarea', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'faqs': return [
+          { label: 'Question Query Text', name: 'question', type: 'textarea', required: true },
+          { label: 'Answer Response Text', name: 'answer', type: 'textarea', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'chatbot-qa': return [
+          { label: 'Question Query Text', name: 'question', type: 'textarea', required: true },
+          { label: 'Answer Response Text', name: 'answer', type: 'textarea', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'documents': return [
+          { label: 'Document ID slug (e.g. calendar)', name: 'id', type: 'text', required: true },
+          { label: 'Circular Title', name: 'title', type: 'text', required: true },
+          { label: 'File Type (e.g. PDF)', name: 'type', type: 'text', required: true, default: 'PDF' },
+          { label: 'File Size (e.g. 1.2 MB)', name: 'size', type: 'text', required: true },
+          { label: 'PDF file attachment URL', name: 'fileUrl', type: 'text', required: true, uploadable: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'achievements': return [
+          { label: 'Achievement ID', name: 'id', type: 'text', required: true },
+          { label: 'Co-curricular Achievement Title', name: 'title', type: 'text', required: true },
+          { label: 'Awarded Year', name: 'year', type: 'text', required: true },
+          { label: 'Category (Sports/Community/Academic)', name: 'category', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'activities': return [
+          { label: 'Activity ID (e.g. nss)', name: 'id', type: 'text', required: true },
+          { label: 'Activity / Committee Name', name: 'title', type: 'text', required: true },
+          { label: 'Details Description', name: 'description', type: 'textarea', required: true },
+          { label: 'Lucide Icon Name (e.g. Flag, Music, Dumbbell)', name: 'icon', type: 'text', required: true },
+          { label: 'Stat description (e.g. 200+ Volunteers)', name: 'stats', type: 'text', required: true },
+          { label: 'Color classes (e.g. from-orange-500 to-amber-500)', name: 'color', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'facilities': return [
+          { label: 'Facility ID', name: 'id', type: 'text', required: true },
+          { label: 'Campus Facility Name', name: 'title', type: 'text', required: true },
+          { label: 'Emoji Icon (e.g. 🏫)', name: 'icon', type: 'text', required: true },
+          { label: 'Facility Details Description', name: 'description', type: 'textarea', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'news': return [
+          { label: 'News Event ID', name: 'id', type: 'text', required: true },
+          { label: 'Post Category Type (news/event)', name: 'type', type: 'select', required: true, options: [{ label: 'News Post', value: 'news' }, { label: 'Event Schedule', value: 'event' }] },
+          { label: 'Post Title', name: 'title', type: 'text', required: true },
+          { label: 'Release Schedule Date (e.g. July 01, 2026)', name: 'date', type: 'text', required: true },
+          { label: 'Timeline Description details', name: 'description', type: 'textarea', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'notifications': return [
+          { label: 'Notification ID', name: 'id', type: 'text', required: true },
+          { label: 'Ticker alert announcement text', name: 'text', type: 'text', required: true },
+          { label: 'Color classes (e.g. text-[#D4AF37])', name: 'color', type: 'text', required: true, default: 'text-[#D4AF37]' },
+          { label: 'Alert Type (admission/achievement/event/alert)', name: 'type', type: 'text', required: true },
+          { label: 'Active status indicator', name: 'isActive', type: 'switch', required: true, default: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'gallery': return [
+          { label: 'Photo Item ID', name: 'id', type: 'text', required: true },
+          { label: 'Album Title', name: 'title', type: 'text', required: true },
+          { label: 'Category Album (Campus/Academics/Vocational/Student Life)', name: 'category', type: 'text', required: true },
+          { label: 'Details Description', name: 'description', type: 'textarea', required: false },
+          { label: 'Photo URL', name: 'imageUrl', type: 'text', required: true, uploadable: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'hero-slides': return [
+          { label: 'Slide ID', name: 'id', type: 'text', required: true },
+          { label: 'Top slogan banner', name: 'slogan', type: 'text', required: true },
+          { label: 'Slogan Highlight Word', name: 'word', type: 'text', required: true },
+          { label: 'Headline Title 1', name: 'title1', type: 'text', required: true },
+          { label: 'Headline Title 2', name: 'title2', type: 'text', required: true },
+          { label: 'Headline Title 3 (Sub-institutions)', name: 'title3', type: 'text', required: true },
+          { label: 'College Motto text', name: 'motto', type: 'text', required: true },
+          { label: 'Details Description', name: 'description', type: 'textarea', required: true },
+          { label: 'Slide Background Photo URL', name: 'imageUrl', type: 'text', required: true, uploadable: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'hero3d': return [
+          { label: 'Slide ID', name: 'id', type: 'text', required: true },
+          { label: 'Top slogan banner', name: 'slogan', type: 'text', required: true },
+          { label: 'Slogan Highlight Word', name: 'word', type: 'text', required: true },
+          { label: 'Headline Title 1', name: 'title1', type: 'text', required: true },
+          { label: 'Headline Title 2', name: 'title2', type: 'text', required: true },
+          { label: 'Headline Title 3 (Sub-institutions)', name: 'title3', type: 'text', required: true },
+          { label: 'College Motto text', name: 'motto', type: 'text', required: true },
+          { label: 'Details Description', name: 'description', type: 'textarea', required: true },
+          { label: 'Slide Background Photo URL', name: 'imageUrl', type: 'text', required: true, uploadable: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'milestones': return [
+          { label: 'Milestone Year (e.g. 1951)', name: 'year', type: 'text', required: true },
+          { label: 'Period Era Tag (e.g. FOUNDATION ERA)', name: 'period', type: 'text', required: true },
+          { label: 'Milestone Title', name: 'title', type: 'text', required: true },
+          { label: 'Milestone Description', name: 'description', type: 'textarea', required: true },
+          { label: 'Theme Accent Color Hex (e.g. #800020)', name: 'color', type: 'text', required: true },
+          { label: 'Showcase Image URL / Path', name: 'image', type: 'text', required: true, uploadable: true },
+          { label: 'Quick Stat Value (e.g. 15k+)', name: 'stats', type: 'text', required: true },
+          { label: 'Quick Stat Label (e.g. Global Alumnae)', name: 'statsLabel', type: 'text', required: true },
+          { label: 'Side Highlight Quote Text', name: 'quote', type: 'textarea', required: true },
+          { label: 'Features Bullet Checklist (Semi-colon separated)', name: 'features', type: 'textarea', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'pillar-slides': return [
+          { label: 'Pillar Title', name: 'title', type: 'text', required: true },
+          { label: 'Tagline (e.g. SINCE 1951)', name: 'tagline', type: 'text', required: true },
+          { label: 'Pillar Description', name: 'description', type: 'textarea', required: true },
+          { label: 'Color Accent Hex Code (e.g. #800020)', name: 'accent', type: 'text', required: true },
+          { label: 'Lucide Icon Name (GraduationCap, Award, Briefcase, Sparkles)', name: 'icon', type: 'text', required: true },
+          { label: 'Banner Image URL / File', name: 'image', type: 'text', required: true, uploadable: true },
+          { label: 'Statistic Counter Value (e.g. 75+)', name: 'stat', type: 'text', required: true },
+          { label: 'Statistic Label (e.g. Years of Trust)', name: 'statLabel', type: 'text', required: true },
+          { label: 'Side Testimonial Quote Text', name: 'quoteText', type: 'textarea', required: true },
+          { label: 'Features Checklist (Semi-colon separated, e.g. Feature 1; Feature 2)', name: 'features', type: 'textarea', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'stats': return [
+          { label: 'Stat ID', name: 'id', type: 'text', required: true },
+          { label: 'Lucide Icon Name (e.g. GraduationCap)', name: 'icon', type: 'text', required: true },
+          { label: 'Counter Value Target', name: 'value', type: 'number', required: true, default: 0 },
+          { label: 'Value suffix display (e.g. +)', name: 'suffix', type: 'text', required: false },
+          { label: 'Counter Label title', name: 'label', type: 'text', required: true },
+          { label: 'Featured badge status', name: 'featured', type: 'switch', required: true, default: false },
+          { label: 'Short description details', name: 'description', type: 'text', required: true },
+          { label: 'Sort Order Priority', name: 'order', type: 'number', required: true, default: 0 }
+        ];
+        case 'users': return [
+          { label: 'Email address', name: 'email', type: 'email', required: true },
+          { label: 'Staff Full Name', name: 'name', type: 'text', required: true },
+          { label: 'Secret Password (leave blank on update to keep current)', name: 'password', type: 'password', required: !isEdit },
+          { label: 'System Privilege Role', name: 'role', type: 'select', required: true, options: [{ label: 'Administrator', value: 'admin' }], default: 'admin' }
+        ];
+        default: return [];
+      }
+    }
+
+    // Trigger Initial Auth check
+    checkAuth();
+  </script>
+</body>
+</html>
